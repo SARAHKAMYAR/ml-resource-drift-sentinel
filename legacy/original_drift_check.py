@@ -1,10 +1,15 @@
-import asyncio, json, sys
+import asyncio, json, os, shutil, sys
 from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-CMD = "/Users/sara/miniconda3/envs/datahub/bin/mcp-server-datahub"
-URN = "urn:li:dataset:(urn:li:dataPlatform:snowflake,b2fd91.order_entry_db.order_entry.customers,PROD)"
+# Path to the DataHub MCP server: set DATAHUB_MCP_CMD, or have it on your PATH.
+CMD = os.environ.get("DATAHUB_MCP_CMD") or shutil.which("mcp-server-datahub") or "mcp-server-datahub"
+# DataHub URN of the dataset to watch: set DATAHUB_DATASET_URN.
+URN = os.environ.get(
+    "DATAHUB_DATASET_URN",
+    "urn:li:dataset:(urn:li:dataPlatform:snowflake,demo_db.schema.customers,PROD)",
+)
 BASELINE = Path("baseline_schema.json")
 MEMORY = Path("drift_memory.json")
 
